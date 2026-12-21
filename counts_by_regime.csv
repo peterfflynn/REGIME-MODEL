@@ -1,12 +1,12 @@
-regime,Equities,Treasuries,Credit,Oil,Gold,USD,Intl equities,EM equities
-Crisis,13,13,13,13,13,13,13,13
-Disinflation,101,101,101,101,72,57,71,62
-Inflationary recession,22,22,22,22,0,0,0,0
-Inflationary tightening,24,24,24,24,0,0,0,0
-Late-cycle expansion,97,97,97,97,7,7,7,7
-Market wobble,59,59,59,59,41,26,35,27
-Normal,252,252,252,252,149,119,144,141
-Reflation,59,59,59,59,32,28,32,32
-Stagflation,17,17,17,17,0,0,0,0
-Tightening financial conditions,22,22,22,22,1,1,1,1
-Unconditional,666,666,666,666,315,251,303,283
+regime,Equities,Treasuries,Credit (Baa est.),IG credit (LQD),Oil,Gold,USD,Intl equities,EM equities
+Crisis,13,13,13,13,13,13,13,13,13
+Disinflation,101,101,101,63,101,72,57,71,62
+Inflationary recession,22,22,22,0,22,0,0,0,0
+Inflationary tightening,24,24,24,0,24,0,0,0,0
+Late-cycle expansion,97,97,97,7,97,7,7,7,7
+Market wobble,59,59,59,33,59,41,26,35,27
+Normal,252,252,252,143,252,149,119,144,141
+Reflation,59,59,59,32,59,32,28,32,32
+Stagflation,17,17,17,0,17,0,0,0,0
+Tightening financial conditions,22,22,22,1,22,1,1,1,1
+Unconditional,666,666,666,292,666,315,251,303,283

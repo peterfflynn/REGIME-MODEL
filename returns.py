@@ -16,6 +16,8 @@ def bond_return(yld, duration=7):
     """Approximate monthly bond return from yields: income minus duration x yield change."""
     return yld.shift(1) / 1200 - duration * yld.diff() / 100
 
+lqd = monthly_close("LQD")        # investment-grade corporate bond ETF, 2002 onwards
+
 # --- 1. Asset data ---
 spx = monthly_close("^GSPC")      # US equities, full history
 gold = monthly_close("GC=F")      # gold futures, ~2000 onwards
@@ -32,7 +34,8 @@ usd = fred.get_series("DTWEXBGS").resample("MS").mean()     # broad USD index, 2
 rets = pd.DataFrame({
     "Equities": spx.pct_change(),
     "Treasuries": bond_return(y10),
-    "Credit": bond_return(baa),
+    "Credit (Baa est.)": bond_return(baa),
+    "IG credit (LQD)": lqd.pct_change(),
     "Oil": oil.pct_change(),
     "Gold": gold.pct_change(),
     "USD": usd.pct_change(),
@@ -70,4 +73,22 @@ sharpe_tbl.to_csv("sharpe_by_regime.csv")
 
 count_tbl.loc["Unconditional"] = data[assets].count()
 count_tbl.to_csv("counts_by_regime.csv")
+
+# --- 5. Typical next-quarter return by regime ---
+fwd3 = (1 + excess).rolling(3).apply(np.prod, raw=True) - 1   # compounded 3-month return
+fwd3 = fwd3.shift(-(LAG + 2))                                   # the 3 months starting LAG months ahead
+data3 = fwd3.join(regimes, how="inner")
+data3 = data3[data3["regime"].notna()]
+g3 = data3.groupby("regime")
+
+avg_3m = (g3[assets].mean() * 100).round(1)                                  # average 3-month excess return, %
+hit_3m = (g3[assets].agg(lambda x: x.dropna().gt(0).mean()) * 100).round(0)  # % of quarters positive
+
+print("\nAverage next-quarter excess return (%):")
+print(avg_3m)
+print("\n% of next quarters with a positive return:")
+print(hit_3m)
+avg_3m.to_csv("avg_3m_by_regime.csv")
+
+fwd3.to_csv("fwd3.csv")
 
